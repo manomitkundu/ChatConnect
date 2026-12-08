@@ -1,0 +1,112 @@
+body.dark-mode {
+  --primary: #7A7AE6;
+  --primary-hover: #9E9EF2;
+  --primary-gradient: linear-gradient(135deg, #7A7AE6 0%, #5B5BD6 100%);
+  --background: #0E0F1A;
+  --surface: #151628;
+  --text-primary: #F0F1FA;
+  --text-secondary: #9B9EBD;
+  --border: #252746;
+  --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+body.dark {
+  --primary: #7A7AE6;
+  --primary-hover: #9E9EF2;
+  --primary-gradient: linear-gradient(135deg, #7A7AE6 0%, #5B5BD6 100%);
+  --background: #0E0F1A;
+  --surface: #151628;
+  --text-primary: #F0F1FA;
+  --text-secondary: #9B9EBD;
+  --border: #252746;
+  --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .primary-button,
+body.dark .primary-button {
+  color: #0E0F1A;
+}
+
+body.dark-mode .input-field::placeholder,
+body.dark .input-field::placeholder {
+  color: #8192a5;
+}
+
+/* Dashboard mirrors (screenshot tokens). Every rule has body.dark + body.dark-mode. */
+body.dark-mode .page-container,
+body.dark .page-container,
+body.dark-mode .dash,
+body.dark .dash,
+body.dark-mode .messages,
+body.dark .messages,
+body.dark-mode .workspace,
+body.dark .workspace {
+  background-color: #0E0F1A;
+  color: #F0F1FA;
+}
+
+body.dark-mode .card,
+body.dark .card,
+body.dark-mode .topbar,
+body.dark .topbar,
+body.dark-mode .sidebar,
+body.dark .sidebar,
+body.dark-mode .chat-head,
+body.dark .chat-head,
+body.dark-mode .composer,
+body.dark .composer,
+body.dark-mode .composer-area,
+body.dark .composer-area,
+body.dark-mode .caption,
+body.dark .caption,
+body.dark-mode .dialog,
+body.dark .dialog,
+body.dark-mode .menu,
+body.dark .menu,
+body.dark-mode .modal-content,
+body.dark .modal-content {
+  background-color: #151628;
+  border-color: #252746;
+  color: #F0F1FA;
+}
+
+body.dark-mode .page-title,
+body.dark .page-title,
+body.dark-mode .form-label,
+body.dark .form-label,
+body.dark-mode .brand-name,
+body.dark .brand-name,
+body.dark-mode .contact,
+body.dark .contact,
+body.dark-mode .chat-head-name,
+body.dark .chat-head-name {
+  color: #F0F1FA;
+}
+
+body.dark-mode .page-subtitle,
+body.dark .page-subtitle,
+body.dark-mode .muted-text,
+body.dark .muted-text {
+  color: #9B9EBD;
+}
+
+body.dark-mode .message.them .bubble,
+body.dark .message.them .bubble,
+body.dark-mode .message-bubble.bubble-other,
+body.dark .message-bubble.bubble-other {
+  background-color: #151628;
+  border-color: #252746;
+  color: #F0F1FA;
+}
+
+body.dark-mode .message.me .bubble,
+body.dark .message.me .bubble,
+body.dark-mode .message-bubble.bubble-own,
+body.dark .message-bubble.bubble-own {
+  background: linear-gradient(135deg, #5B5BD6 0%, #4949B8 100%);
+  background-color: #5B5BD6;
+  border-color: #5B5BD6;
+  color: #fff;
+}

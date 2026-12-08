@@ -1,0 +1,96 @@
+.workspace,
+section.workspace {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.empty,
+section.workspace .empty,
+.workspace .empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+  color: #547496;
+}
+
+.empty svg,
+section.workspace .empty svg,
+.workspace .empty svg {
+  width: 65px;
+  height: 65px;
+  flex: none;
+}
+
+.empty h2,
+section.workspace .empty h2,
+.workspace .empty h2 {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+  color: #1A1C35;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  line-height: 1.25;
+}
+
+.empty p,
+section.workspace .empty p,
+.workspace .empty p {
+  max-width: 300px;
+  line-height: 1.7;
+  font-size: 14px;
+  color: #7a8ca2;
+  margin: 0 0 20px;
+}
+
+.empty .primary,
+section.workspace .empty .primary,
+.workspace .empty .primary {
+  margin-top: 0;
+}
+
+body.dark .workspace,
+body.dark section.workspace,
+body.dark-mode .workspace,
+body.dark-mode section.workspace {
+  background: #0E0F1A;
+}
+
+body.dark .empty h2,
+body.dark section.workspace .empty h2,
+body.dark-mode .empty h2,
+body.dark-mode section.workspace .empty h2 {
+  color: #e8f1fb;
+}
+
+body.dark .empty p,
+body.dark section.workspace .empty p,
+body.dark-mode .empty p,
+body.dark-mode section.workspace .empty p {
+  color: #8fa1b8;
+}
+
+body.dark .empty,
+body.dark-mode .empty {
+  color: #9B9EBD;
+}
+
+@media (max-width: 700px) {
+  .workspace,
+  section.workspace {
+    display: none;
+  }
+
+  body.chat-open .workspace,
+  body.chat-open section.workspace {
+    display: flex;
+  }
+}
+
+.empty svg { animation: none; }

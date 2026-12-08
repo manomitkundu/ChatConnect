@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="ChatConnect logo">
+  <path d="M36 21v9l-7-4.5h-7a6 6 0 0 1-6-6v-1.5h14a6 6 0 0 1 6 3z" fill="#DAD8FA"/>
+  <rect x="20" y="11" width="16" height="14" rx="6" fill="#DAD8FA"/>
+  <path d="M4 24v10l9-6.5h11a7 7 0 0 0 7-7V12a7 7 0 0 0-7-7H11a7 7 0 0 0-7 7v12z" fill="#ffffff"/>
+  <circle cx="12" cy="14" r="2.1" fill="#4949B8"/>
+  <circle cx="18.5" cy="14" r="2.1" fill="#4949B8"/>
+  <circle cx="25" cy="14" r="2.1" fill="#4949B8"/>
+</svg>

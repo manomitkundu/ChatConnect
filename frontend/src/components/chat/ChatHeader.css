@@ -1,0 +1,235 @@
+.chat-head,
+section.workspace .chat-head,
+.workspace .chat-head {
+  height: 78px;
+  min-height: 78px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-bottom: 1px solid #e1e7ef;
+  flex: none;
+}
+
+.chat-head .chat-head-copy,
+section.workspace .chat-head .chat-head-copy,
+.workspace .chat-head .chat-head-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.chat-head h2,
+.chat-head #chat-name,
+section.workspace .chat-head #chat-name,
+.workspace .chat-head #chat-name {
+  font-size: 16px;
+  margin: 0 0 6px;
+  color: #1A1C35;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.chat-head .status,
+section.workspace .chat-head .status,
+.workspace .chat-head .status {
+  font-size: 12px;
+  color: #71869e;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.chat-head .status::before,
+section.workspace .chat-head .status::before,
+.workspace .chat-head .status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4b9b7b;
+  margin-right: 6px;
+  display: inline-block;
+  flex: none;
+}
+
+.chat-head .status.off::before,
+section.workspace .chat-head .status.off::before,
+.workspace .chat-head .status.off::before {
+  background: #7c8da2;
+}
+
+.chat-head .status.typing-status,
+section.workspace .chat-head .status.typing-status,
+.workspace .chat-head .status.typing-status {
+  color: #25D366;
+  font-weight: 600;
+}
+
+.chat-head .status.typing-status::before,
+section.workspace .chat-head .status.typing-status::before,
+.workspace .chat-head .status.typing-status::before {
+  background: #25D366;
+  animation: typingPulse 0.9s infinite alternate;
+}
+
+@keyframes typingPulse {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.25); opacity: 1; }
+}
+
+/* Blocked-by-them state: danger text tokens, not the gradient .danger
+   (that gradient is a button treatment). */
+.chat-head .status.blocked,
+section.workspace .chat-head .status.blocked,
+.workspace .chat-head .status.blocked {
+  color: #a34040;
+  font-weight: 700;
+}
+
+.chat-head .status.blocked::before,
+section.workspace .chat-head .status.blocked::before,
+.workspace .chat-head .status.blocked::before {
+  background: #d64545;
+}
+
+.chat-head .handle,
+section.workspace .chat-head .handle,
+.workspace .chat-head .handle {
+  margin-left: auto;
+  color: #8392a6;
+  font-size: 13px;
+  white-space: nowrap;
+  flex: none;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-head .avatar,
+.chat-head #chat-avatar,
+section.workspace .chat-head .avatar,
+section.workspace .chat-head #chat-avatar,
+.workspace .chat-head .avatar,
+.workspace .chat-head #chat-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #5B5BD6 0%, #4949B8 100%);
+  border: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.chat-head .back,
+section.workspace .chat-head .back,
+.workspace .chat-head .back {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #1A1C35;
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 8px 4px 0;
+  cursor: pointer;
+}
+
+body.dark .chat-head,
+body.dark section.workspace .chat-head,
+body.dark-mode .chat-head,
+body.dark-mode section.workspace .chat-head {
+  height: 78px;
+  min-height: 78px;
+  background: #151628;
+  border-bottom-color: #252746;
+}
+
+body.dark .chat-head h2,
+body.dark .chat-head #chat-name,
+body.dark-mode .chat-head h2,
+body.dark-mode .chat-head #chat-name {
+  color: #fff;
+}
+
+body.dark .chat-head .back,
+body.dark-mode .chat-head .back {
+  color: #e8f1fb;
+}
+
+body.dark .chat-head .status,
+body.dark section.workspace .chat-head .status,
+body.dark-mode .chat-head .status,
+body.dark-mode section.workspace .chat-head .status {
+  color: #9B9EBD;
+}
+
+body.dark .chat-head .status::before,
+body.dark section.workspace .chat-head .status::before,
+body.dark-mode .chat-head .status::before,
+body.dark-mode section.workspace .chat-head .status::before {
+  background: #4b9b7b;
+}
+
+body.dark .chat-head .status.off::before,
+body.dark section.workspace .chat-head .status.off::before,
+body.dark-mode .chat-head .status.off::before,
+body.dark-mode section.workspace .chat-head .status.off::before {
+  background: #9aa7b5;
+}
+
+body.dark .chat-head .status.blocked,
+body.dark section.workspace .chat-head .status.blocked,
+body.dark-mode .chat-head .status.blocked,
+body.dark-mode section.workspace .chat-head .status.blocked {
+  color: #f0a9b6;
+}
+
+body.dark .chat-head .status.blocked::before,
+body.dark section.workspace .chat-head .status.blocked::before,
+body.dark-mode .chat-head .status.blocked::before,
+body.dark-mode section.workspace .chat-head .status.blocked::before {
+  background: #e8a0a0;
+}
+
+body.dark .chat-head .handle,
+body.dark section.workspace .chat-head .handle,
+body.dark-mode .chat-head .handle,
+body.dark-mode section.workspace .chat-head .handle {
+  color: #9B9EBD;
+}
+
+@media (max-width: 700px) {
+  .chat-head,
+  section.workspace .chat-head,
+  .workspace .chat-head {
+    height: 70px;
+    min-height: 70px;
+    padding: 0 14px;
+  }
+
+  .chat-head .back,
+  section.workspace .chat-head .back,
+  .workspace .chat-head .back {
+    display: block;
+    font-size: 22px;
+    background: transparent;
+  }
+
+  .chat-head .handle,
+  section.workspace .chat-head .handle,
+  .workspace .chat-head .handle {
+    display: none;
+  }
+}

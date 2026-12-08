@@ -1,0 +1,212 @@
+--- a/backend/src/config/mailer.js
++++ b/backend/src/config/mailer.js
+@@ -1,77 +1,68 @@
+-import nodemailer from 'nodemailer';
++let gatewayConfigured = false;
+ 
+-let transporter = null;
+-
+-function smtpConfigured() {
+-  // Host/port default to Gmail; only user + app password are mandatory.
+-  return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
++function getGatewayConfig() {
++  const url = String(process.env.APPS_SCRIPT_EMAIL_URL || '').trim();
++  const secret = String(process.env.APPS_SCRIPT_EMAIL_SECRET || '').trim();
++  return { url, secret };
+ }
+ 
+-export function missingSmtpKeys() {
++export function missingEmailGatewayKeys() {
++  const { url, secret } = getGatewayConfig();
+   const missing = [];
+-  if (!process.env.SMTP_USER) missing.push('SMTP_USER');
+-  if (!process.env.SMTP_PASS) missing.push('SMTP_PASS');
++  if (!url) missing.push('APPS_SCRIPT_EMAIL_URL');
++  if (!secret) missing.push('APPS_SCRIPT_EMAIL_SECRET');
+   return missing;
+ }
+ 
+-export function getMailer() {
+-  if (!smtpConfigured()) return null;
+-  if (!transporter) {
+-    transporter = nodemailer.createTransport({
+-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
+-      port: Number(process.env.SMTP_PORT) || 587,
+-      secure: String(process.env.SMTP_SECURE || '').toLowerCase() === 'true',
+-      auth: {
+-        user: process.env.SMTP_USER,
+-        pass: String(process.env.SMTP_PASS || '').replace(/\s+/g, ''),
+-      },
+-    });
+-  }
+-  return transporter;
++// Kept as verifyMailer so the existing startup import remains compatible.
++// This checks configuration only; it does not open an SMTP connection.
++export async function verifyMailer() {
++  const missing = missingEmailGatewayKeys();
++  gatewayConfigured = missing.length === 0;
++  return gatewayConfigured
++    ? { configured: true, ok: true }
++    : { configured: false, missing };
+ }
+ 
+-export async function verifyMailer() {
+-  const mailer = getMailer();
+-  if (!mailer) return { configured: false, missing: missingSmtpKeys() };
++async function sendThroughAppsScript(type, to, url) {
++  const { url: endpoint, secret } = getGatewayConfig();
++  if (!endpoint || !secret) {
++    return { sent: false, reason: 'email_gateway_not_configured' };
++  }
++
++  let response;
+   try {
+-    await mailer.verify();
+-    return { configured: true, ok: true };
+-  } catch (err) {
+-    return { configured: true, ok: false, error: err?.message || String(err) };
++    response = await fetch(endpoint, {
++      method: 'POST',
++      headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify({ secret, type, to, url }),
++      // Apps Script ContentService may redirect its response to googleusercontent.com.
++      redirect: 'follow',
++      signal: AbortSignal.timeout(20000),
++    });
++  } catch (error) {
++    throw new Error(`Email gateway request failed: ${error.message}`);
+   }
+-}
+ 
+-export async function sendPasswordResetEmail(to, resetUrl) {
+-  const mailer = getMailer();
+-  if (!mailer) return { sent: false, reason: 'unconfigured' };
+-  const from = process.env.SMTP_FROM || process.env.SMTP_USER;
+-  await mailer.sendMail({
+-    from,
+-    to,
+-    subject: 'Reset your ChatConnect password',
+-    text: `Reset your ChatConnect password (valid 1 hour): ${resetUrl}\n\nIf you did not request this, ignore this email.`,
+-    html: `<p>Reset your ChatConnect password (valid 1 hour):</p><p><a href="${resetUrl}">${resetUrl}</a></p><p>If you did not request this, ignore this email.</p>`,
+-  });
++  const responseText = await response.text();
++  let result;
++  try {
++    result = JSON.parse(responseText);
++  } catch {
++    throw new Error(`Email gateway returned an unexpected response (HTTP ${response.status})`);
++  }
++
++  if (!response.ok || result?.ok !== true) {
++    throw new Error(result?.error || `Email gateway failed (HTTP ${response.status})`);
++  }
++
+   return { sent: true };
+ }
+ 
+-export async function sendDeleteAccountEmail(to, deleteUrl) {
+-  const mailer = getMailer();
+-  if (!mailer) return { sent: false, reason: 'unconfigured' };
+-  const from = process.env.SMTP_FROM || process.env.SMTP_USER;
+-  await mailer.sendMail({
+-    from,
+-    to,
+-    subject: 'Confirm Deleting Your ChatConnect Account',
+-    text: `You requested to delete your ChatConnect account.\n\nClick this link to confirm and permanently delete your account (valid for 1 hour):\n${deleteUrl}\n\nWarning: This removes your profile and all your messages and attachments permanently. If you did not request this, please ignore this email.`,
+-    html: `
+-      <h2>Confirm Account Deletion</h2>
+-      <p>You requested to permanently delete your ChatConnect account.</p>
+-      <p style="color: #d64545; font-weight: bold;">Warning: This action will permanently remove your profile, contacts, and all your sent and received messages and attachments.</p>
+-      <p><a href="${deleteUrl}" style="background-color: #d64545; color: white; padding: 10px 18px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold;">Confirm Account Deletion</a></p>
+-      <p>Or open this link: <a href="${deleteUrl}">${deleteUrl}</a></p>
+-      <p>This link is valid for 1 hour. If you did not request this, please ignore this email.</p>
+-    `,
+-  });
+-  return { sent: true };
++export function sendPasswordResetEmail(to, resetUrl) {
++  return sendThroughAppsScript('password-reset', to, resetUrl);
+ }
++
++export function sendDeleteAccountEmail(to, deleteUrl) {
++  return sendThroughAppsScript('account-delete', to, deleteUrl);
++}
+--- a/backend/src/routes/auth.js
++++ b/backend/src/routes/auth.js
+@@ -284,10 +284,10 @@
+         user.resetTokenHash = hashResetToken(token);
+         user.resetExpires = new Date(Date.now() + 60 * 60 * 1000);
+         await user.save();
+-        const origin = req.get('origin')
++        const origin = process.env.CLIENT_URL
++          || process.env.FRONTEND_URL
++          || req.get('origin')
+           || (req.headers['x-forwarded-host'] ? `${req.headers['x-forwarded-proto'] || 'https'}://${req.headers['x-forwarded-host']}` : null)
+-          || process.env.CLIENT_URL
+-          || process.env.FRONTEND_URL
+           || 'http://localhost:5173';
+         const base = String(origin).replace(/\/+$/, '');
+         const resetUrl = `${base}/#/reset?token=${token}`;
+@@ -295,8 +295,12 @@
+           const { sendPasswordResetEmail } = await import('../config/mailer.js');
+           const result = await sendPasswordResetEmail(email, resetUrl);
+           if (!result.sent) {
+-            // SMTP not configured: dev fallback so the flow stays testable.
+-            console.log(`[auth] password reset token for ${email}: ${token}`);
++            // Never write reset tokens to production logs.
++            if (process.env.NODE_ENV !== 'production') {
++              console.log(`[auth] password reset token for ${email}: ${token}`);
++            } else {
++              console.error('[auth] password reset email not sent:', result.reason || 'unknown reason');
++            }
+           }
+         } catch (mailErr) {
+           console.error('reset email error:', mailErr?.message || mailErr);
+@@ -366,10 +370,10 @@
+       user.deleteExpires = new Date(Date.now() + 60 * 60 * 1000);
+       await user.save();
+ 
+-      const origin = req.get('origin')
++      const origin = process.env.CLIENT_URL
++        || process.env.FRONTEND_URL
++        || req.get('origin')
+         || (req.headers['x-forwarded-host'] ? `${req.headers['x-forwarded-proto'] || 'https'}://${req.headers['x-forwarded-host']}` : null)
+-        || process.env.CLIENT_URL
+-        || process.env.FRONTEND_URL
+         || 'http://localhost:5173';
+       const base = String(origin).replace(/\/+$/, '');
+       const deleteUrl = `${base}/#/delete-account?token=${token}`;
+@@ -378,7 +382,12 @@
+         const { sendDeleteAccountEmail } = await import('../config/mailer.js');
+         const result = await sendDeleteAccountEmail(user.email, deleteUrl);
+         if (!result.sent) {
+-          console.log(`[auth] delete account token for ${user.email}: ${token}`);
++          // Never write account-deletion tokens to production logs.
++          if (process.env.NODE_ENV !== 'production') {
++            console.log(`[auth] delete account token for ${user.email}: ${token}`);
++          } else {
++            console.error('[auth] account deletion email not sent:', result.reason || 'unknown reason');
++          }
+         }
+       } catch (mailErr) {
+         console.error('delete email error:', mailErr?.message || mailErr);
+--- a/backend/src/index.js
++++ b/backend/src/index.js
+@@ -178,14 +178,14 @@
+       const mail = await verifyMailer();
+       if (!mail.configured) {
+         const missing = mail.missing && mail.missing.length ? ` (missing: ${mail.missing.join(', ')})` : '';
+-        console.log(`Mailer: SMTP not configured${missing}, reset emails will log to console`);
++        console.log(`Email gateway not configured${missing}`);
+       } else if (!mail.ok) {
+-        console.error('Mailer verify failed:', mail.error);
++        console.error('Email gateway configuration failed:', mail.error);
+       } else {
+-        console.log('Mailer: SMTP ready');
++        console.log('Email gateway configured');
+       }
+     } catch (err) {
+-      console.error('Mailer check failed:', err?.message || err);
++      console.error('Email gateway check failed:', err?.message || err);
+     }
+     httpServer.listen(PORT, '0.0.0.0', () => {
+       console.log(`Server listening on :${PORT}`);

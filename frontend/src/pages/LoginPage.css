@@ -1,0 +1,29 @@
+@import "./RegisterPage.css";
+
+.forgot-link {
+  display: block;
+  margin-top: 8px;
+  color: #505BC7;
+  font-size: 14px;
+  text-align: right;
+  text-underline-offset: 4px;
+}
+
+.forgot-link:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+.register-step {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #505BC7;
+  background: #EBF2FC;
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin: 0 0 16px;
+}
+.register-panel .muted { text-align: right; margin: 2px 0 10px; }
+.register-panel .muted a { color: #505BC7; font-size: 14px; }

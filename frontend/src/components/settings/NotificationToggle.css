@@ -1,0 +1,36 @@
+@import url('./ThemeToggle.css');
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 2px;
+  border-bottom: 1px solid #e5ebf2;
+}
+
+.setting-copy strong {
+  font-size: 14px;
+  display: block;
+}
+
+.setting-copy strong label {
+  cursor: pointer;
+}
+
+.setting-copy small {
+  font-size: 12px;
+  color: #7b8ca0;
+  display: block;
+  margin-top: 2px;
+}
+
+body.dark .setting-row,
+body.dark-mode .setting-row {
+  border-bottom-color: #252746;
+}
+
+body.dark .setting-copy small,
+body.dark-mode .setting-copy small {
+  color: #9B9EBD;
+}

@@ -1,0 +1,47 @@
+:root {
+  --primary: #505BC7;
+  --primary-hover: #355E9E;
+  --primary-teal: #1A5F6F;
+  --primary-gradient: linear-gradient(100deg, #505BC7 0%, #355E9E 48%, #1A5F6F 100%);
+  --primary-gradient-hover: linear-gradient(100deg, #5E69D8 0%, #3F6EB5 48%, #206E80 100%);
+  --accent-soft: #DAD8FA;
+  --background: #F5F6FC;
+  --surface: #ffffff;
+  --text-primary: #1A1C35;
+  --text-secondary: #687b93;
+  --border: #E2E4F0;
+  --success: #2f9e72;
+  --danger: #d64545;
+  --unread: #505BC7;
+  --bubble-me: #505BC7;
+  --radius-small: 8px;
+  --radius-medium: 9px;
+  --radius-large: 16px;
+  --shadow-small: 0 4px 12px rgba(53, 94, 158, 0.08);
+  --shadow-medium: 0 12px 32px rgba(53, 94, 158, 0.16);
+  --radius-sm: var(--radius-small);
+  --radius-md: var(--radius-medium);
+  --radius-lg: var(--radius-large);
+  --shadow: var(--shadow-small);
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --scrim: rgba(26, 28, 53, 0.4);
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  --dur-1: 0.14s;
+  --dur-2: 0.22s;
+  --dur-3: 0.32s;
+  --btn-primary-bg: linear-gradient(100deg, #505BC7 0%, #355E9E 48%, #1A5F6F 100%);
+  --btn-primary-shadow: 0 8px 22px rgba(53, 94, 158, 0.32);
+  --btn-motion: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.dark,
+body.dark-mode {
+  --background: #0E0F1A;
+  --surface: #151628;
+  --text-primary: #F0F1FA;
+  --text-secondary: #9B9EBD;
+  --border: #252746;
+  --scrim: rgba(5, 10, 18, 0.7);
+  --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-medium: 0 12px 32px rgba(0, 0, 0, 0.45);
+}

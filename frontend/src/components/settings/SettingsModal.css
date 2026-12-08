@@ -1,0 +1,117 @@
+.dialog-overlay {
+  background: #12263f65;
+}
+
+.dialog.settings-dialog {
+  width: 420px;
+  max-width: 100%;
+  border-radius: 16px;
+  padding: 28px;
+  color: #1A1C35;
+}
+
+.settings-dialog .dialog-head h2 {
+  font-size: 23px;
+}
+
+.settings-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  background: #f5f8fc;
+  border-radius: 11px;
+  margin: 18px 0;
+}
+
+.settings-profile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-profile-copy strong {
+  font-size: 14px;
+}
+
+.settings-profile-copy small {
+  font-size: 12px;
+  color: #7b8ca0;
+}
+
+.settings-dialog .setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-dialog .setting-copy strong {
+  font-size: 14px;
+  display: block;
+}
+
+.settings-dialog .setting-copy small {
+  font-size: 12px;
+  color: #7b8ca0;
+  display: block;
+  margin-top: 2px;
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.settings-actions .saved {
+  font-size: 12px;
+  color: #7b8ca0;
+  margin-right: auto;
+}
+
+body.dark .dialog.settings-dialog,
+body.dark-mode .dialog.settings-dialog {
+  background: #151628;
+  border: 1px solid #252746;
+  color: #F0F1FA;
+}
+
+body.dark .settings-profile,
+body.dark-mode .settings-profile {
+  background: #1C1E36;
+}
+
+body.dark .settings-dialog .setting-row,
+body.dark-mode .settings-dialog .setting-row {
+  border-bottom-color: #252746;
+}
+
+body.dark .settings-dialog .setting-copy small,
+body.dark-mode .settings-dialog .setting-copy small,
+body.dark .settings-actions .saved,
+body.dark-mode .settings-actions .saved,
+body.dark .settings-profile-copy small,
+body.dark-mode .settings-profile-copy small {
+  color: #9B9EBD;
+}
+
+body.dark .settings-dialog .secondary,
+body.dark-mode .settings-dialog .secondary {
+  background: #1A1C35;
+  background-color: #1A1C35;
+  border-color: #30445a;
+  color: #F0F1FA;
+}
+
+body.dark .settings-dialog .primary,
+body.dark-mode .settings-dialog .primary {
+  background: linear-gradient(135deg, #5B5BD6 0%, #4949B8 100%);
+  background-color: #5B5BD6;
+  border-color: #5B5BD6;
+  color: #fff;
+}

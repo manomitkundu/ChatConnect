@@ -1,0 +1,58 @@
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 25px;
+  flex: none;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch span {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 30px;
+  transition: background 0.2s ease;
+}
+
+.switch span::after {
+  content: '';
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  background: #fff;
+  border-radius: 50%;
+  left: 3px;
+  top: 3px;
+  transition: transform 0.2s ease;
+}
+
+.switch input:checked + span {
+  background: linear-gradient(100deg, #505BC7 0%, #355E9E 48%, #1A5F6F 100%);
+}
+
+.switch input:checked + span::after {
+  transform: translateX(19px);
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid #505BC7;
+  outline-offset: 2px;
+}
+
+body.dark .switch span,
+body.dark-mode .switch span {
+  background: #30445a;
+}
+
+body.dark .switch input:checked + span,
+body.dark-mode .switch input:checked + span {
+  background: linear-gradient(100deg, #505BC7 0%, #355E9E 48%, #1A5F6F 100%);
+}

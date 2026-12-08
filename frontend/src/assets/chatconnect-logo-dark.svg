@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="ChatConnect logo">
+  <defs>
+    <linearGradient id="dark-bubble-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#505BC7"/>
+      <stop offset="50%" stop-color="#355E9E"/>
+      <stop offset="100%" stop-color="#1A5F6F"/>
+    </linearGradient>
+  </defs>
+  <path d="M25 14h9a4 4 0 014 4v12l-6-3h-7a4 4 0 01-4-4v-5a4 4 0 014-4z" fill="url(#dark-bubble-grad)"/>
+  <path d="M7 5h20a5 5 0 015 5v10a5 5 0 01-5 5H13l-9 5V10a5 5 0 013-5z" fill="#FFFFFF"/>
+  <circle cx="12" cy="15" r="1.6" fill="#4949B8"/>
+  <circle cx="18" cy="15" r="1.6" fill="#4949B8"/>
+  <circle cx="24" cy="15" r="1.6" fill="#4949B8"/>
+</svg>

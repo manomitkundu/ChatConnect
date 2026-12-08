@@ -1,0 +1,18 @@
+.ticks {
+  display: inline;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.ticks.single {
+  opacity: 0.75;
+}
+
+.ticks.delivered {
+  opacity: 0.9;
+  color: inherit;
+}
+
+.ticks.read {
+  color: #53bdeb;
+}

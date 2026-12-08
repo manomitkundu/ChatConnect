@@ -1,0 +1,44 @@
+.messages {
+  flex: 1;
+  overflow: auto;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--background);
+  min-height: 0;
+}
+
+.day {
+  text-align: center;
+  color: #8998aa;
+  font-size: 12px;
+  margin: 0 0 12px;
+  display: inline-block;
+  align-self: center;
+  background: #eef2f6;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+@media (min-width: 1500px) {
+  .messages {
+    padding-inline: 8%;
+  }
+}
+
+@media (max-width: 700px) {
+  .messages {
+    padding: 24px 18px;
+  }
+}
+
+body.dark .messages,
+body.dark-mode .messages {
+  background: #0E0F1A;
+}
+
+body.dark .day,
+body.dark-mode .day {
+  color: #9B9EBD;
+}

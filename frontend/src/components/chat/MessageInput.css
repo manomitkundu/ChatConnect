@@ -1,0 +1,238 @@
+.composer-area {
+  padding: 16px 28px 12px;
+  background-color: #fff;
+  border-top: 1px solid #e1e7ef;
+}
+
+.composer,
+#composer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.composer input,
+#composer input,
+#message-input {
+  flex: 1;
+  background-color: #f5f8fc;
+  border: 1px solid #e0e7ef;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 14px;
+  color: inherit;
+  outline: none;
+  min-width: 0;
+}
+
+.composer input:focus,
+#composer input:focus,
+#message-input:focus {
+  border-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.15);
+}
+
+.composer input:disabled,
+#message-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.composer .primary,
+#composer .primary {
+  background: linear-gradient(135deg, #5B5BD6 0%, #4949B8 100%);
+  background-color: #5B5BD6;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 22px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.composer .primary:disabled,
+#composer .primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.caption {
+  font-size: 12px;
+  color: #8a99aa;
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 768px) {
+  .composer-area {
+    padding: 12px;
+  }
+
+  .composer .primary,
+  #composer .primary {
+    padding: 12px 16px;
+  }
+}
+
+body.dark-mode .composer-area {
+  background-color: #151628;
+  border-top: none;
+}
+
+body.dark .composer-area {
+  background-color: #151628;
+  border-top: none;
+}
+
+body.dark .composer input,
+body.dark-mode .composer input,
+body.dark #composer input,
+body.dark-mode #composer input,
+body.dark #message-input,
+body.dark-mode #message-input {
+  background-color: #1A1C35;
+  border-color: #30445a;
+  color: #fff;
+}
+
+body.dark .composer input::placeholder,
+body.dark-mode .composer input::placeholder,
+body.dark #composer input::placeholder,
+body.dark-mode #composer input::placeholder,
+body.dark #message-input::placeholder,
+body.dark-mode #message-input::placeholder {
+  color: #8295aa;
+}
+
+body.dark .composer input:focus,
+body.dark-mode .composer input:focus,
+body.dark #message-input:focus,
+body.dark-mode #message-input:focus {
+  border-color: #7A7AE6;
+  background-color: #1A1C35;
+}
+
+body.dark .composer .primary,
+body.dark-mode .composer .primary,
+body.dark #composer .primary,
+body.dark-mode #composer .primary {
+  background: linear-gradient(135deg, #7A7AE6 0%, #5B5BD6 100%);
+  background-color: #5B5BD6;
+  color: #fff;
+}
+
+body.dark .caption,
+body.dark-mode .caption {
+  background-color: #151628;
+  color: #9B9EBD;
+}
+
+body.dark .blocked-notice,
+body.dark-mode .blocked-notice {
+  background-color: #2a1d24;
+  border-color: #5a2f3a;
+  color: #f0a8a8;
+}
+
+.composer .attach-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #5B5BD6;
+  background-color: #f5f8fc;
+  border: 1px solid #e0e7ef;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.composer .attach-btn svg {
+  display: block;
+}
+
+.composer .attach-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.attachment-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.attachment-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 260px;
+  padding: 6px 8px;
+  background-color: #f5f8fc;
+  border: 1px solid #e0e7ef;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.attachment-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex: none;
+}
+
+.attachment-file-icon {
+  font-size: 22px;
+  flex: none;
+}
+
+.attachment-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.attachment-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.attachment-size {
+  color: #67798d;
+}
+
+.attachment-remove {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 4px; width: 32px; height: 32px; display: grid; place-items: center;
+}
+
+body.dark .composer .attach-btn,
+body.dark-mode .composer .attach-btn {
+  background-color: #1A1C35;
+  border-color: #30445a;
+  color: #fff;
+}
+
+body.dark .attachment-chip,
+body.dark-mode .attachment-chip {
+  background-color: #1A1C35;
+  border-color: #30445a;
+}
+
+body.dark .attachment-size,
+body.dark-mode .attachment-size {
+  color: #9B9EBD;
+}
